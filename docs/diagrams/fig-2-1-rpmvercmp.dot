@@ -1,0 +1,41 @@
+// Figure 2.1: The rpmvercmp(a, b) algorithm
+digraph fig_2_1 {
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.35, ranksep=0.45, bgcolor="transparent"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.15,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  same    [label="a and b identical?", shape=diamond, style=filled, fillcolor="#ffffff"];
+  equal   [label="equal", fillcolor="#e6f4ea", color="#3c8d5a"];
+  skip    [label="skip leading\nnon-alphanumeric\nseparators"];
+  tilde   [label="leading tilde\nin a or b?", shape=diamond, style=filled, fillcolor="#ffffff"];
+  tildeR  [label="the one with the tilde\nis older (both: advance)", fillcolor="#e6f4ea", color="#3c8d5a"];
+  caret   [label="leading caret?", shape=diamond, style=filled, fillcolor="#ffffff"];
+  caretR  [label="caret: newer than an\nend of string, older\nthan any segment", fillcolor="#e6f4ea", color="#3c8d5a"];
+  ended   [label="one string\nended?", shape=diamond, style=filled, fillcolor="#ffffff"];
+  endedR  [label="the ended string is\nolder (equal if both)", fillcolor="#e6f4ea", color="#3c8d5a"];
+  extract [label="extract a segment:\ndigits OR letters"];
+  types   [label="different types?", shape=diamond, style=filled, fillcolor="#ffffff"];
+  numwin  [label="the numeric segment\nis newer", fillcolor="#e6f4ea", color="#3c8d5a"];
+  numcmp  [label="strip leading zeros,\ncompare length,\nthen digits"];
+  strcmp  [label="strcmp"];
+  diff    [label="different?", shape=diamond, style=filled, fillcolor="#ffffff"];
+  result  [label="result", fillcolor="#e6f4ea", color="#3c8d5a"];
+
+  same -> equal [label="yes"];
+  same -> skip [label="no"];
+  skip -> tilde;
+  tilde -> tildeR [label="yes"];
+  tilde -> caret [label="no"];
+  caret -> caretR [label="yes"];
+  caret -> ended [label="no"];
+  ended -> endedR [label="yes"];
+  ended -> extract [label="no"];
+  extract -> types;
+  types -> numwin [label="yes"];
+  types -> numcmp [label="no, numeric"];
+  types -> strcmp [label="no, alphabetic"];
+  numcmp -> diff;
+  strcmp -> diff;
+  diff -> result [label="yes"];
+  diff -> skip [label="no", constraint=false];
+}

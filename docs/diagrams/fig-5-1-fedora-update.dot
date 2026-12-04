@@ -1,0 +1,21 @@
+// Figure 5.1: Updating a Fedora package (maintainer, dist-git, lookaside cache, Koji, Bodhi, Fedora CI and gating, repositories and mirrors).
+digraph fedora_update {
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.35, ranksep=0.45, bgcolor="transparent"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.15,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  s1 [label="1. Maintainer -> Maintainer:\nfedpkg clone, rpmdev-bumpspec, fedpkg mockbuild"];
+  s2 [label="2. Maintainer -> Lookaside cache:\nfedpkg new-sources myproject-1.5.0.tar.gz"];
+  s3 [label="3. Maintainer -> dist-git:\ngit commit, git push (or pull request)"];
+  s4 [label="4. Maintainer -> Koji:\nfedpkg build (target f41-candidate)"];
+  n4 [label="Koji: buildroot generated from the f41-build tag,\nmock per architecture", fillcolor="#fdf3e1", color="#c08a2b"];
+  s5 [label="5. Koji -> Maintainer:\nRPMs tagged f41-updates-candidate"];
+  s6 [label="6. Maintainer -> Bodhi:\nfedpkg update (type, bugs, notes)"];
+  s7 [label="7. Bodhi -> Repositories and mirrors:\npublication to updates-testing"];
+  s8 [label="8. Bodhi -> Fedora CI and gating:\ntmt tests, rpminspect, installability (Greenwave)"];
+  s9 [label="9. Fedora CI and gating -> Bodhi:\nresults, tester karma"];
+  d9 [label="Karma threshold\nor time limit reached\nand tests green?", shape=diamond, style=filled, fillcolor="#ffffff"];
+  s10 [label="10. Bodhi -> Repositories and mirrors:\npush to updates (stable), signing by sigul", fillcolor="#e6f4ea", color="#3c8d5a"];
+  s1 -> s2 -> s3 -> s4 -> n4 -> s5 -> s6 -> s7 -> s8 -> s9 -> d9;
+  d9 -> s10 [label="yes"];
+}

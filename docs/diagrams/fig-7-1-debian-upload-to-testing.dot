@@ -1,0 +1,23 @@
+// Figure 7.1: From the maintainer upload to testing (maintainer, ftp-master (dak), wanna-build and buildd, unstable (sid), britney2, debci and autopkgtest, testing).
+digraph debian_upload {
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.35, ranksep=0.45, bgcolor="transparent"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.15,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  s1 [label="1. Maintainer (DD or DM) -> Maintainer:\nsbuild, lintian, piuparts, debsign"];
+  s2 [label="2. Maintainer -> ftp-master (dak):\ndput: .dsc, .debian.tar, .changes, signed source-only"];
+  n2 [label="ftp-master: checks signature and permissions;\nNEW if new binary or new package", fillcolor="#fdf3e1", color="#c08a2b"];
+  s3 [label="3. ftp-master -> unstable (sid):\naccepted into unstable"];
+  s4 [label="4. ftp-master -> wanna-build and buildd:\nsource available"];
+  s5 [label="5. wanna-build and buildd -> wanna-build and buildd:\nbuild on amd64, arm64, armhf, i386, ppc64el, riscv64, s390x..."];
+  s6 [label="6. wanna-build and buildd -> ftp-master:\nbinaries signed by the buildds"];
+  s7 [label="7. ftp-master -> unstable (sid):\npublication (dinstall, 4 times a day)"];
+  s8 [label="8. britney2 -> debci and autopkgtest:\nautopkgtest of the package and its reverse dependencies"];
+  s9 [label="9. debci and autopkgtest -> britney2:\nresults (regression = block)"];
+  d9 [label="Age reached, built everywhere,\ninstallable, no new\nRC bug?", shape=diamond, style=filled, fillcolor="#ffffff"];
+  s10 [label="10. britney2 -> testing:\nmigration to testing (with related packages if needed)", fillcolor="#e6f4ea", color="#3c8d5a"];
+  n10 [label="testing: freeze, then release\nof the next stable", fillcolor="#fdf3e1", color="#c08a2b"];
+  s1 -> s2 -> n2 -> s3 -> s4 -> s5 -> s6 -> s7 -> s8 -> s9 -> d9;
+  d9 -> s10 [label="yes"];
+  s10 -> n10;
+}

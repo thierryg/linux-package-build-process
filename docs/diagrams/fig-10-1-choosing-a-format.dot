@@ -1,0 +1,26 @@
+// Figure 10.1: Choosing between a native recipe, a multi-format tool and a universal format (section 10.3)
+digraph fig_10_1 {
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.35, ranksep=0.45, bgcolor="transparent"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.15,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  q1 [label="Must the software go\ninto a distribution?", shape=diamond, style=filled, fillcolor="#ffffff"];
+  q2 [label="Desktop application\nfor any Linux?", shape=diamond, style=filled, fillcolor="#ffffff"];
+  q3 [label="Server service\ndeployed in containers?", shape=diamond, style=filled, fillcolor="#ffffff"];
+  q4 [label="Several distribution\nfamilies to cover?", shape=diamond, style=filled, fillcolor="#ffffff"];
+  native [label="Native recipe: spec,\ndebian/, PKGBUILD\n(sections 4 to 9)", fillcolor="#e6f4ea", color="#3c8d5a"];
+  flatpak [label="Flatpak (Flathub) or\nSnap; AppImage if\nportable", fillcolor="#e6f4ea", color="#3c8d5a"];
+  oci [label="OCI image\n(+ Helm chart)", fillcolor="#e6f4ea", color="#3c8d5a"];
+  obs [label="OBS, or CI with\nmock + sbuild", fillcolor="#e6f4ea", color="#3c8d5a"];
+  nfpm [label="nfpm or GoReleaser", fillcolor="#e6f4ea", color="#3c8d5a"];
+  tool [label="Native tool of the\ntarget distribution", fillcolor="#e6f4ea", color="#3c8d5a"];
+  q1 -> native [label="yes"];
+  q1 -> q2 [label="no"];
+  q2 -> flatpak [label="yes"];
+  q2 -> q3 [label="no"];
+  q3 -> oci [label="yes"];
+  q3 -> q4 [label="no"];
+  q4 -> obs [label="yes, with per-target\ncompilation"];
+  q4 -> nfpm [label="yes, static binary"];
+  q4 -> tool [label="no"];
+}

@@ -1,0 +1,19 @@
+// Figure 11.1: Client-side resolution sequence: administrator, dnf/apt, repository, solver, rpm/dpkg (section 11.4)
+digraph fig_11_1 {
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.35, ranksep=0.45, bgcolor="transparent"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.15,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  s1 [label="1. Administrator -> dnf or apt: install myproject", fillcolor="#f2eefb", color="#6b4fa5"];
+  s2 [label="2. dnf or apt -> Repository or mirror: request repomd.xml or InRelease"];
+  s3 [label="3. Repository or mirror -> dnf or apt: signed index (or detached signature)", fillcolor="#fdf3e1", color="#c08a2b"];
+  n1 [label="dnf or apt: verify signature,\nValid-Until, index digests", shape=note, style=filled, fillcolor="#fdf3e1", color="#c08a2b"];
+  s4 [label="4. dnf or apt -> Repository or mirror: request primary.xml.zst or Packages.xz (by digest)"];
+  s5 [label="5. dnf or apt -> Solver (libsolv, apt): package pool + request"];
+  s6 [label="6. Solver -> dnf or apt: transaction (install, upgrade, remove)"];
+  s7 [label="7. dnf or apt -> Repository or mirror: download the packages"];
+  n2 [label="dnf or apt: compare each package digest\nwith the index; RPM signature if gpgcheck", shape=note, style=filled, fillcolor="#fdf3e1", color="#c08a2b"];
+  s8 [label="8. dnf or apt -> rpm or dpkg: ordered transaction (scriptlets, triggers)"];
+  s9 [label="9. rpm or dpkg -> Administrator: database updated, history (dnf history, /var/log/apt)", fillcolor="#e6f4ea", color="#3c8d5a"];
+  s1 -> s2 -> s3 -> n1 -> s4 -> s5 -> s6 -> s7 -> n2 -> s8 -> s9;
+}

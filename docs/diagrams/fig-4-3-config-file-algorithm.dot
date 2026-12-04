@@ -1,0 +1,23 @@
+// Figure 4.3: Upgrade algorithm for %config files (A = old package, C = current on disk, N = new package)
+digraph fig_4_3 {
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.35, ranksep=0.45, bgcolor="transparent"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.15,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  start [label="upgrade of a\n%config file"];
+  ca    [label="C = A?\n(not modified\nlocally)", shape=diamond, style=filled, fillcolor="#ffffff"];
+  repl  [label="replace with N\nsilently", fillcolor="#e6f4ea", color="#3c8d5a"];
+  na    [label="N = A?\n(package unchanged\nfor this file)", shape=diamond, style=filled, fillcolor="#ffffff"];
+  keep  [label="keep C", fillcolor="#e6f4ea", color="#3c8d5a"];
+  nr    [label="noreplace?", shape=diamond, style=filled, fillcolor="#ffffff"];
+  rpmnew  [label="keep C, write N\nas .rpmnew", fillcolor="#fdf3e1", color="#c08a2b"];
+  rpmsave [label="save C as .rpmsave,\ninstall N", fillcolor="#fdf3e1", color="#c08a2b"];
+
+  start -> ca;
+  ca -> repl [label="yes"];
+  ca -> na [label="no"];
+  na -> keep [label="yes"];
+  na -> nr [label="no"];
+  nr -> rpmnew [label="yes"];
+  nr -> rpmsave [label="no"];
+}

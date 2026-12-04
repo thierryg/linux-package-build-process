@@ -1,0 +1,19 @@
+// Figure 4.2: Scriptlet and trigger execution order during an RPM upgrade (v1 -> v2)
+digraph fig_4_2 {
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.35, ranksep=0.45, bgcolor="transparent"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.15,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  u1  [label="1. dnf or rpm -U -> New package (v2):\n%pretrans (v2), all packages in the transaction first"];
+  u2  [label="2. dnf or rpm -U -> New package (v2):\n%pre (v2), $1 = 2"];
+  u3  [label="3. dnf or rpm -U -> File system and rpmdb:\nunpack the v2 files (%config files: see algorithm)", fillcolor="#fdf3e1", color="#c08a2b"];
+  u4  [label="4. dnf or rpm -U -> New package (v2):\n%post (v2), $1 = 2"];
+  u5  [label="5. dnf or rpm -U -> File system and rpmdb:\n%triggerin triggers of other packages on v2"];
+  u6  [label="6. dnf or rpm -U -> Old package (v1):\n%triggerun and %preun (v1), $1 = 1"];
+  u7  [label="7. dnf or rpm -U -> File system and rpmdb:\nremove the v1 files absent from v2", fillcolor="#fdf3e1", color="#c08a2b"];
+  u8  [label="8. dnf or rpm -U -> Old package (v1):\n%postun (v1), $1 = 1 (service restart happens here)"];
+  u9  [label="9. dnf or rpm -U -> File system and rpmdb:\n%triggerpostun, v1 header removed from rpmdb", fillcolor="#fdf3e1", color="#c08a2b"];
+  u10 [label="10. dnf or rpm -U -> New package (v2):\n%posttrans (v2), then %transfiletriggerin", fillcolor="#e6f4ea", color="#3c8d5a"];
+
+  u1 -> u2 -> u3 -> u4 -> u5 -> u6 -> u7 -> u8 -> u9 -> u10;
+}

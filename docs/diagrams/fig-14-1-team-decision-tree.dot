@@ -1,0 +1,26 @@
+// Figure 14.1: Decision tree for a team choosing a packaging toolchain (section 14.2)
+digraph fig_14_1 {
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.35, ranksep=0.45, bgcolor="transparent"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.15,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  q1 [label="Targets?", shape=diamond, style=filled, fillcolor="#ffffff"];
+  q2 [label="Which one?", shape=diamond, style=filled, fillcolor="#ffffff"];
+  q3 [label="Volume and number\nof targets?", shape=diamond, style=filled, fillcolor="#ffffff"];
+  q4 [label="Software compiled\nper target?", shape=diamond, style=filled, fillcolor="#ffffff"];
+  rhel [label="spec + mock in CI,\nrpmsign, createrepo_c,\nPulp or Satellite", fillcolor="#e6f4ea", color="#3c8d5a"];
+  deb [label="debian/ + gbp + sbuild\nin CI, reprepro or\naptly", fillcolor="#e6f4ea", color="#3c8d5a"];
+  suse [label="OBS (internal or\nbuild.opensuse.org)", fillcolor="#e6f4ea", color="#3c8d5a"];
+  obs [label="OBS: one project, all\ntargets, signed\nrepositories", fillcolor="#e6f4ea", color="#3c8d5a"];
+  matrix [label="Matrix CI: mock +\nsbuild, native recipes", fillcolor="#e6f4ea", color="#3c8d5a"];
+  nfpm [label="nfpm or GoReleaser in\nCI, Artifactory or aptly\n+ createrepo_c", fillcolor="#e6f4ea", color="#3c8d5a"];
+  q1 -> q2 [label="a single family"];
+  q1 -> q3 [label="RPM and DEB"];
+  q2 -> rhel [label="RHEL and derivatives"];
+  q2 -> deb [label="Debian and Ubuntu"];
+  q2 -> suse [label="SUSE"];
+  q3 -> obs [label="many distributions\nand architectures"];
+  q3 -> q4 [label="a few targets"];
+  q4 -> matrix [label="yes"];
+  q4 -> nfpm [label="no, static binary\nor interpreted"];
+}

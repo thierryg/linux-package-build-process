@@ -1,0 +1,16 @@
+// Figure 12.1: Signing at scale through a dedicated signing service (section 12.2)
+digraph fig_12_1 {
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.35, ranksep=0.45, bgcolor="transparent"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.15,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  s1 [label="1. Builder (Koji, OBS, CI) -> Signing service (sigul, signd):\nsigning request (header digest or Release file)"];
+  n1 [label="Signing service: authenticate the requester,\nauthorize per key and per tag", shape=note, style=filled, fillcolor="#f2eefb", color="#6b4fa5"];
+  s2 [label="2. Signing service -> HSM or offline key:\nsigning operation (the key never leaves)", fillcolor="#fdf3e1", color="#c08a2b"];
+  s3 [label="3. HSM or offline key -> Signing service:\nOpenPGP signature", fillcolor="#fdf3e1", color="#c08a2b"];
+  s4 [label="4. Signing service -> Builder:\nsigned package or Release"];
+  s5 [label="5. Builder -> Repository: publication"];
+  s6 [label="6. Client (dnf, apt) -> Repository:\ndownload indexes and packages"];
+  n2 [label="Client: verify with the installed\npublic key (Signed-By, gpgkey)", shape=note, style=filled, fillcolor="#e6f4ea", color="#3c8d5a"];
+  s1 -> n1 -> s2 -> s3 -> s4 -> s5 -> s6 -> n2;
+}

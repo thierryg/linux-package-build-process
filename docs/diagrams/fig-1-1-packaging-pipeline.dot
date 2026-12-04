@@ -1,0 +1,26 @@
+// Figure 1.1: Professional packaging pipeline, from upstream source to the user's client
+digraph fig_1_1 {
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.35, ranksep=0.45, bgcolor="transparent"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.15,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  upstream [label="Upstream code: Git tag\nor signed tarball"];
+  recipe   [label="Recipe: .spec,\ndebian/, PKGBUILD,\nAPKBUILD, .bb", fillcolor="#fdf3e1", color="#c08a2b"];
+  srcpkg   [label="Source package: SRPM,\n.dsc, src.tar"];
+  build    [label="Isolated build: mock,\nsbuild, OBS, Koji,\nLaunchpad", fillcolor="#f2eefb", color="#6b4fa5"];
+  binpkg   [label="Binary packages per\narchitecture +\ndebuginfo"];
+  quality  [label="Quality: lint, tests,\ninstallability", shape=diamond, style=filled, fillcolor="#ffffff"];
+  sign     [label="GPG signing (HSM,\nsigul, obs-signd)", fillcolor="#fdf3e1", color="#c08a2b"];
+  testrepo [label="Test repository: repodata,\nRelease, Packages\nindexes"];
+  promo    [label="Promotion: Bodhi,\nbritney, SRU,\ninternal validation", shape=diamond, style=filled, fillcolor="#ffffff"];
+  stable   [label="Stable repository + mirrors", fillcolor="#e6f4ea", color="#3c8d5a"];
+  client   [label="Client: dnf, apt,\nzypper, pacman, apk", fillcolor="#e6f4ea", color="#3c8d5a"];
+
+  upstream -> recipe -> srcpkg -> build -> binpkg -> quality;
+  quality -> sign [label="OK"];
+  quality -> recipe [label="failure", color="#b5533c", fontcolor="#b5533c"];
+  sign -> testrepo -> promo;
+  promo -> stable [label="accepted"];
+  promo -> recipe [label="rejected", color="#b5533c", fontcolor="#b5533c"];
+  stable -> client;
+}

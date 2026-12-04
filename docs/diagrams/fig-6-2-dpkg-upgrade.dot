@@ -1,0 +1,17 @@
+// Figure 6.2: Upgrading a package from v1 to v2 (dpkg called by apt, v1 scripts, v2 scripts, files and dpkg database).
+digraph dpkg_upgrade {
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.35, ranksep=0.45, bgcolor="transparent"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.15,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  s1 [label="1. dpkg -> v1 scripts:\nprerm upgrade v2"];
+  s2 [label="2. dpkg -> v2 scripts:\npreinst upgrade v1"];
+  s3 [label="3. dpkg -> Files and dpkg database:\nunpack v2 (.dpkg-new files, then atomic rename)"];
+  s4 [label="4. dpkg -> v1 scripts:\npostrm upgrade v2"];
+  s5 [label="5. dpkg -> Files and dpkg database:\nremove v1 files absent from v2, state unpacked"];
+  n5 [label="dpkg: later, after all\ndependencies have been unpacked", fillcolor="#fdf3e1", color="#c08a2b"];
+  s6 [label="6. dpkg -> Files and dpkg database:\nconffile handling (algorithm below)"];
+  s7 [label="7. dpkg -> v2 scripts:\npostinst configure v1"];
+  s8 [label="8. dpkg -> Files and dpkg database:\nstate installed, pending triggers processed", fillcolor="#e6f4ea", color="#3c8d5a"];
+  s1 -> s2 -> s3 -> s4 -> s5 -> n5 -> s6 -> s7 -> s8;
+}

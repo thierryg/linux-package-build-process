@@ -1,0 +1,25 @@
+// Figure 3.1: Generic packaging algorithm
+digraph fig_3_1 {
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.35, ranksep=0.45, bgcolor="transparent"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.15,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  fetch    [label="fetch the upstream source\nand verify signature\nor checksum"];
+  extract  [label="extract, apply the\ndistribution patches"];
+  conf     [label="configure:\nprefix=/usr,\nsysconfdir=/etc, libdir,\ndistribution flags"];
+  compile  [label="compile (parallel,\nno network)"];
+  tests    [label="tests enabled?", shape=diamond, style=filled, fillcolor="#ffffff"];
+  runtests [label="run the\nunit tests"];
+  install  [label="install into DESTDIR\n= buildroot"];
+  post     [label="post-processing: strip,\ndebuginfo, man page\ncompression,\npermissions, rpath"];
+  deps     [label="automatic dependency\ngeneration (ELF,\npkg-config, interpreters)", fillcolor="#fdf3e1", color="#c08a2b"];
+  split    [label="split files into\nsubpackages (bin,\nlib, devel, doc, debug)"];
+  write    [label="write metadata\nand scripts, archive,\ncompress", fillcolor="#fdf3e1", color="#c08a2b"];
+  lint     [label="lint and checks\n(unpackaged files,\nlicenses, paths)", fillcolor="#e6f4ea", color="#3c8d5a"];
+
+  fetch -> extract -> conf -> compile -> tests;
+  tests -> runtests [label="yes"];
+  tests -> install [label="no (nocheck)"];
+  runtests -> install;
+  install -> post -> deps -> split -> write -> lint;
+}

@@ -1,0 +1,24 @@
+// Figure 8.1: Open Build Service architecture.
+digraph obs_architecture {
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.35, ranksep=0.45, bgcolor="transparent"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.15,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  osc [label="osc (command line)\nand web interface", fillcolor="#f2eefb", color="#6b4fa5"];
+  fe [label="Frontend: Rails, REST API,\npermissions, requests"];
+  src [label="bs_srcserver: versioned sources,\nlinks, services"];
+  svc [label="bs_service: _service\n(obs_scm, vendoring)"];
+  sched [label="bs_sched: one scheduler\nper architecture"];
+  disp [label="bs_dispatch: assigns\nthe jobs"];
+  worker [label="bs_worker: builds in\nKVM, chroot, container"];
+  rep [label="bs_repserver:\nbuild results, dependencies"];
+  pub [label="bs_publish: RPM and APT\nrepositories, images"];
+  sign [label="bs_signer + obs-signd:\nproject key, HSM possible", fillcolor="#fdf3e1", color="#c08a2b"];
+  dl [label="Download server\nand mirrors", fillcolor="#e6f4ea", color="#3c8d5a"];
+  osc -> fe -> src;
+  src -> svc;
+  src -> sched;
+  sched -> disp -> worker -> rep;
+  sched -> rep;
+  rep -> pub -> sign -> dl;
+}

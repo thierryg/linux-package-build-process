@@ -1,0 +1,19 @@
+// Figure 8.2: Contribution workflow with osc (developer, home:me:branches:devel:tools, devel:tools, scheduler and workers, openSUSE:Factory, staging and openQA).
+digraph osc_workflow {
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.35, ranksep=0.45, bgcolor="transparent"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.15,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  s1 [label="1. Developer (osc) -> devel:tools:\nosc branch devel:tools myproject"];
+  s2 [label="2. devel:tools -> home:me:branches:devel:tools:\nlinked copy (_link)"];
+  s3 [label="3. Developer -> Developer:\nosc co, edit the spec and sources, osc build locally"];
+  s4 [label="4. Developer -> home:me:branches:devel:tools:\nosc commit"];
+  s5 [label="5. home:me:branches:devel:tools -> Scheduler and workers:\nbuild for all repositories and architectures of the project"];
+  s6 [label="6. Scheduler and workers -> Developer:\nosc results: succeeded, failed, unresolvable"];
+  s7 [label="7. Developer -> devel:tools:\nosc submitrequest (SR)"];
+  n7 [label="devel:tools: review by the devel:tools\nmaintainers, acceptance", fillcolor="#fdf3e1", color="#c08a2b"];
+  s8 [label="8. devel:tools -> openSUSE:Factory:\nSR from devel:tools to Factory"];
+  s9 [label="9. openSUSE:Factory -> Staging and openQA:\nautomatic reviews (licenses, rpmlint), staging, openQA"];
+  s10 [label="10. Staging and openQA -> openSUSE:Factory:\ngreen, Tumbleweed snapshot published", fillcolor="#e6f4ea", color="#3c8d5a"];
+  s1 -> s2 -> s3 -> s4 -> s5 -> s6 -> s7 -> n7 -> s8 -> s9 -> s10;
+}

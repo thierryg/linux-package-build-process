@@ -1,0 +1,20 @@
+// Figure 13.1: Reference pipeline from a signed tag to production repositories (section 13.1)
+digraph fig_13_1 {
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.35, ranksep=0.45, bgcolor="transparent"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.15,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  s1 [label="1. Developer -> Forge (Git): tag v1.4.2 (signed)", fillcolor="#f2eefb", color="#6b4fa5"];
+  s2 [label="2. Forge (Git) -> CI runners: pipeline on the tag"];
+  s3 [label="3. CI runners: matrix build\nel8, el9, el10, debian12, debian13, ubuntu24.04,\nx86_64 and aarch64"];
+  s4 [label="4. CI runners: rpmlint, lintian, unit tests,\nSBOM, vulnerability scan"];
+  s5 [label="5. CI runners: install and upgrade tests\nin clean containers or VMs"];
+  s6 [label="6. CI runners -> Protected signing job:\nunsigned artifacts + provenance", fillcolor="#fdf3e1", color="#c08a2b"];
+  s7 [label="7. Protected signing job: rpmsign,\nrepository signing (key in HSM or KMS)", fillcolor="#fdf3e1", color="#c08a2b"];
+  s8 [label="8. Protected signing job -> Dev repository:\npublication (createrepo_c, aptly snapshot)"];
+  n1 [label="Dev repository: integration tests\non the dev environment", shape=note, style=filled, fillcolor="#eef3fb", color="#4a6fa5"];
+  s9 [label="9. Dev repository -> Staging repository:\npromotion (same binaries, no rebuild)"];
+  n2 [label="Staging repository: validation,\nmanual approval", shape=note, style=filled, fillcolor="#eef3fb", color="#4a6fa5"];
+  s10 [label="10. Staging repository -> Production repository:\npromotion to prod, mirrors updated", fillcolor="#e6f4ea", color="#3c8d5a"];
+  s1 -> s2 -> s3 -> s4 -> s5 -> s6 -> s7 -> s8 -> n1 -> s9 -> n2 -> s10;
+}

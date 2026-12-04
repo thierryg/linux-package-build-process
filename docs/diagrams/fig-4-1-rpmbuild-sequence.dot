@@ -1,0 +1,22 @@
+// Figure 4.1: Sequence of an rpmbuild -ba run
+digraph fig_4_1 {
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", fontsize=11, nodesep=0.35, ranksep=0.45, bgcolor="transparent"];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.15,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  s1  [label="1. Packager or mock -> rpmbuild:\nrpmbuild -ba myproject.spec", fillcolor="#f2eefb", color="#6b4fa5"];
+  n1  [label="rpmbuild: parse the spec, expand macros,\ncheck BuildRequires", fillcolor="#fdf3e1", color="#c08a2b"];
+  s2  [label="2. rpmbuild -> Shell (phase scripts):\n%prep: extraction, patches"];
+  s3  [label="3. rpmbuild -> Shell:\n%generate_buildrequires (if present)"];
+  s4  [label="4. rpmbuild -> Shell:\n%conf then %build with the distribution CFLAGS"];
+  s5  [label="5. rpmbuild -> Shell:\n%install with DESTDIR = buildroot"];
+  s6  [label="6. Shell -> Buildroot:\ninstalled files"];
+  s7  [label="7. rpmbuild -> find-debuginfo and brp-scripts:\nbrp: strip, debuginfo by build-id,\nmangle shebangs, man page compression"];
+  s8  [label="8. rpmbuild -> Shell:\n%check"];
+  s9  [label="9. rpmbuild -> Dependency generators:\nelfdeps, pkgconfigdeps, pythondist, perl, scripts"];
+  s10 [label="10. Dependency generators -> rpmbuild:\nautomatic Requires and Provides", fillcolor="#fdf3e1", color="#c08a2b"];
+  n2  [label="rpmbuild: split by %files,\nunpackaged files = error", fillcolor="#fdf3e1", color="#c08a2b"];
+  s11 [label="11. rpmbuild -> Packager or mock:\nbinary packages, debuginfo,\ndebugsource, SRPM", fillcolor="#e6f4ea", color="#3c8d5a"];
+
+  s1 -> n1 -> s2 -> s3 -> s4 -> s5 -> s6 -> s7 -> s8 -> s9 -> s10 -> n2 -> s11;
+}
